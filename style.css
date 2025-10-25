@@ -1,0 +1,276 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #4e54c8;
+    --secondary-color: #8f94fb;
+    --accent-color: #00c9a7;
+    --bg-color: #f7f8fc;
+    --card-color: #ffffff;
+    --text-color: #1e1e2f;
+    --muted-text: #666;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+h1 {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    padding: 20px;
+    margin: 0 0 40px;
+    text-align: center;
+    color: #fff;
+    font-size: 36px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.4);
+    border-bottom: 3px solid var(--accent-color);
+}
+
+.guess-game {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 75%;
+    margin: 30px auto 100px;
+    background-color: var(--card-color);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(78, 84, 200, 0.2);
+    gap: 25px;
+}
+
+@media (max-width: 768px) {
+    .guess-game {
+        flex-direction: column;
+        align-items: center;
+        width: 90%;
+        gap: 30px;
+    }
+}
+
+.game-area .inputs > div {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.game-area .inputs > div span {
+    font-size: 18px;
+    color: var(--muted-text);
+    min-width: 70px;
+    text-align: right;
+    font-weight: 600;
+}
+
+.game-area .disabled-inputs {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.game-area .inputs > div input {
+    width: 50px;
+    height: 55px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    background-color: #f0f1f6;
+    border: 2px solid #d1d1e9;
+    color: var(--text-color);
+    transition: 0.3s ease;
+}
+
+.game-area .inputs > div input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px var(--primary-color);
+}
+
+.game-area .inputs > div input.yes-in-place,
+.game-area .inputs > div input.correct {
+    background-color: var(--accent-color);
+    color: #fff;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+.game-area .inputs > div input.not-in-place,
+.game-area .inputs > div input.wrong-place {
+    background-color: #ffd43b;
+    color: #333;
+    border-color: #ffd43b;
+    box-shadow: 0 0 10px #ffd43b;
+}
+
+.game-area .inputs > div input.no,
+.game-area .inputs > div input.not-found {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px var(--primary-color);
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+@media (min-width: 992px) {
+    .control {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+.control button {
+    font-weight: 600;
+    font-size: 20px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 25px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    transition: 0.3s ease;
+    width: 180px;
+}
+
+.control button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(78,84,200,0.5);
+}
+
+.hint {
+    background: linear-gradient(135deg, var(--accent-color), #12cbc4);
+}
+
+.hint:hover {
+    box-shadow: 0 0 15px rgba(0,201,167,0.5);
+}
+
+.game-area .message {
+    padding: 10px;
+    font-weight: 600;
+    font-size: 22px;
+    margin-top: 20px;
+    text-align: center;
+    color: var(--text-color);
+}
+
+.game-area .message span {
+    font-weight: bold;
+    color: var(--primary-color);
+    text-transform: capitalize;
+    font-size: 30px;
+}
+
+.game-area .message p {
+    font-size: 25px;
+    color: var(--accent-color);
+}
+
+.guess-game .key-colors {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 250px;
+}
+
+.guess-game .key-colors h2 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 26px;
+    text-align: center;
+}
+
+.guess-game .key-colors .key-color {
+    text-align: left;
+    padding: 10px;
+    background-color: #f0f1f6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 10px;
+    border: 1px solid #e2e2ee;
+}
+
+.guess-game .key-colors .key-color .key {
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+}
+
+.guess-game .key-colors .key-color .key.in-place {
+    background-color: var(--accent-color);
+}
+
+.guess-game .key-colors .key-color .key.not-in-place {
+    background-color: #ffd43b;
+}
+
+.guess-game .key-colors .key-color .key.no {
+    background-color: var(--primary-color);
+}
+
+.guess-game .key-colors .key-color .key-text {
+    font-weight: 500;
+    color: var(--muted-text);
+    font-size: 16px;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    padding: 18px;
+    width: 100%;
+    text-align: center;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    font-size: 16px;
+    border-top: 3px solid var(--accent-color);
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 26px;
+        padding: 15px;
+    }
+
+    .game-area .inputs > div span {
+        min-width: 50px;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .game-area .inputs > div input {
+        width: 40px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+    .control button {
+        width: 100%;
+        font-size: 18px;
+    }
+
+    .guess-game {
+        padding: 15px;
+        gap: 20px;
+    }
+
+    footer {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
